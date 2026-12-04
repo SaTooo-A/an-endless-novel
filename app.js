@@ -106,8 +106,11 @@ function chatElements(messages) {
 
     const branchButton = article.querySelector(".branch-button");
     branchButton.disabled = saving;
-    branchButton.textContent = message.id === currentId ? "この一文の続きを書く" : "ここから分岐";
-    branchButton.onclick = () => selectPage(message.id);
+    branchButton.textContent = "ここから分岐";
+    branchButton.onclick = () => {
+      selectPage(message.id);
+      textInput.focus();
+    };
 
     const editButton = article.querySelector(".edit-button");
     editButton.hidden = !own;
