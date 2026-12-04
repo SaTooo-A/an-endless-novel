@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.firebase/
+firebase-debug.log*
+database-debug.log*
+.DS_Store
+preview*.png
+preview*.jpg

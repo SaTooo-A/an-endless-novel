@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&display=swap');
+
+/* 1. 本全体の色と、共通の文字設定 */
+:root {
+  color-scheme: light;
+  --paper: #faf6ed;
+  --ink: #514a3d;
+  --light-ink: #8b795f;
+  --line: #d8cbb4;
+  --accent: #776b50;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #e7e0d3;
+  color: var(--ink);
+  font-family: 'Noto Serif JP', 'Yu Mincho', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.9;
+}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; color: inherit; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button, input, textarea { outline-offset: 4px; }
+:focus-visible { outline: 2px solid #a38a5e; }
+[hidden] { display: none !important; }
+
+/* 2. 表紙の上にある、アプリ名と接続状態 */
+.site-header {
+  max-width: 1100px;
+  margin: auto;
+  padding: 29px 26px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo { color: #5d513a; text-decoration: none; font: 29px Georgia, serif; letter-spacing: -1px; }
+.logo em { color: #92754e; font-style: normal; }
+#connection-status { color: #857353; font-size: 12px; border: 1px solid #bdad8f; border-radius: 20px; padding: 3px 14px; }
+#connection-status.error { color: #9c5545; border-color: #be9282; }
+
+/* 3. 開いた本。左を本文、右を余白のメモにします。 */
+.book {
+  max-width: 1100px;
+  margin: 0 auto 50px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  border: 1px solid #cdbfa7;
+  box-shadow: 0 9px 30px #5f4b2920, 0 3px 0 #d8ccb5, 0 5px 0 #eee6d5;
+}
+.page {
+  min-width: 0;
+  padding: 44px 54px 24px;
+  background: linear-gradient(90deg, #f0e8d8, var(--paper) 18px, var(--paper) 97%, #f0e8d8);
+}
+.book-heading { padding-bottom: 29px; }
+.eyebrow { color: #a18b65; font: 10px Georgia, serif; letter-spacing: 2px; margin: 0 0 24px; }
+h1 { font-size: 34px; line-height: 1.85; font-weight: 500; letter-spacing: 1px; margin: 0 0 20px; }
+.introduction { color: var(--light-ink); font-size: 14px; line-height: 2.2; margin: 0; }
+.book-title { color: #a18a65; font-size: 12px; margin: 24px 0 0; }
+.book-title::before { content: '―'; margin-right: 10px; }
+.page-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-block: 1px solid var(--line); padding: 15px 0; font-size: 12px; color: #9b8562; }
+.page-navigation>div { display: flex; gap: 14px; }
+.page-navigation button { border: 0; background: none; font-size: 12px; padding: 0; white-space: nowrap; }
+.page-navigation button:hover { color: #614d2e; }
+
+/* 4. チャットのように並ぶ一文。吹き出しの代わりに本の余白を使います。 */
+#episode-list { padding: 30px 0 8px; }
+.episode { position: relative; padding: 0 0 30px 26px; border-left: 1px solid #e0d5c1; margin-left: 5px; }
+.episode::before { content: ''; position: absolute; top: 9px; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: #c0ac83; }
+.episode:last-child { border-left-color: transparent; }
+.episode-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.author { color: #7f6b4b; font-size: 13px; }
+.date { color: #a18c69; font-size: 12px; }
+.own-label { font-size: 11px; color: #728061; }
+.text { font-size: 16px; line-height: 2.3; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; letter-spacing: .3px; }
+.episode-actions { display: flex; gap: 18px; margin-top: 12px; }
+.episode-actions button { border: 0; padding: 0; background: none; color: #9c8762; font-size: 12px; }
+.episode-actions button:hover { color: #60492b; text-decoration: underline; }
+
+/* 5. 別の続きを選ぶところも、本のページのように */
+.choices { margin-bottom: 32px; }
+.choices h2 { color: #9c8661; font-size: 13px; font-weight: 400; text-align: center; display: flex; gap: 15px; align-items: center; margin: 0 0 23px; }
+.choices h2::before, .choices h2::after { content: ''; height: 1px; flex: 1; background: #e0d5c1; }
+#choice-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.choice { width: 100%; min-width: 0; text-align: left; background: #efe6d366; border: 0; border-left: 2px solid #bca67b; padding: 14px 18px; }
+.choice:hover { background: #eae0cb; }
+.choice-text { display: block; font-size: 14px; line-height: 2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.choice-author { display: block; font-size: 12px; color: #a18a65; margin-top: 7px; }
+.empty-page { color: #9b896c; text-align: center; font-size: 14px; margin: 8px 0; }
+
+/* 6. 罫線のある、次のページの執筆欄 */
+.writing { border-top: 1px solid #c8b898; padding-top: 25px; }
+.writing .eyebrow { font-size: 9px; margin-bottom: 13px; }
+.writing h2 { font-size: 17px; font-weight: 500; letter-spacing: .5px; margin: 0 0 7px; }
+#writing-target { color: #a18a65; font-size: 12px; margin: 0 0 20px; }
+form>label { font-size: 12px; color: #9d8761; }
+input { border: 0; border-bottom: 1px solid #ccb995; background: transparent; padding: 3px 7px; font-size: 14px; color: #7e6b4b; width: 195px; max-width: 60%; margin-left: 12px; }
+textarea { display: block; width: 100%; border: 0; margin: 17px 0 18px; padding: 0; resize: vertical; min-height: 144px; color: var(--ink); font-size: 16px; line-height: 36px; background: repeating-linear-gradient(transparent 0, transparent 34px, #d5c7ac80 35px, transparent 36px); }
+textarea::placeholder { color: #ad9b7e; font-size: 14px; }
+.writing-footer { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+.writing-footer>span { margin-right: auto; font-size: 12px; color: #a18a65; }
+.save-button { background: var(--accent); border: 1px solid var(--accent); border-radius: 2px; color: #fff9eb; font-size: 14px; padding: 10px 22px; }
+.save-button:hover { background: #5c573f; }
+#cancel-edit { border: 0; background: none; color: #8d7550; font-size: 12px; }
+.storage-note { border-top: 1px dashed #d7c8ad; padding-top: 13px; margin: 20px 0 0; color: #97805d; font-size: 12px; }
+#notice { font-size: 13px; color: #73805d; overflow-wrap: anywhere; }
+#notice.error { color: #9c5545; }
+.page-footer { margin-top: 30px; padding-top: 18px; border-top: 1px solid #e2d7c2; color: #ad9a79; font: 11px/2 Georgia, serif; display: flex; justify-content: space-between; gap: 10px; }
+.page-footer span { font-style: italic; }
+
+/* 7. 余白にある、この本のこと */
+.margin-notes { background: linear-gradient(90deg, #ded3bf, #eee6d6 12px, #f2ecde 30px); border-left: 1px solid #c7b798; padding: 43px 29px; }
+.margin-notes>.eyebrow { font-style: italic; font-size: 10px; margin-bottom: 26px; }
+.book-cover { position: relative; overflow: hidden; height: 200px; padding: 25px 17px; background: linear-gradient(90deg, #53604e, #737d65 5%, #65715b 10%); color: #f0e6d0; border-left: 6px solid #52604b; box-shadow: 3px 2px #e5dac2, 5px 3px #baae96, 9px 9px 15px #51432b20; margin: 0 9px 36px 0; }
+.book-cover::before { content: ''; position: absolute; border: 1px solid #aeb28c88; border-radius: 50%; width: 180px; height: 180px; right: -75px; bottom: -35px; }
+.book-cover>span { font-size: 21px; line-height: 2; letter-spacing: 2px; }
+.book-cover small { position: absolute; bottom: 15px; left: 17px; font: 8px Georgia, serif; letter-spacing: 1.8px; color: #d5c8a5; }
+.margin-notes h2 { color: #7d6a4c; font-size: 18px; font-weight: 400; line-height: 2; margin: 0 0 18px; }
+.margin-notes>p:not(.eyebrow) { color: #938062; font-size: 13px; line-height: 2.3; }
+.statistics { display: flex; justify-content: space-between; gap: 8px; border-block: 1px solid #d5c5a8; padding: 23px 0; margin: 28px 0; }
+.statistics>div { display: flex; flex-direction: column-reverse; text-align: center; }
+.statistics dt { color: #9c8560; font-size: 11px; white-space: nowrap; }
+.statistics dd { margin: 0; font: 29px Georgia, serif; color: #8a714b; }
+.how-to { padding: 0; margin: 28px 0; list-style: none; }
+.how-to li { color: #a08a66; font-size: 12px; margin-bottom: 20px; line-height: 2.1; }
+.how-to strong { color: #806a48; font-weight: 400; display: block; font-size: 13px; margin-bottom: 4px; }
+.margin-quote { border-block: 1px solid #d5c5a8; padding: 22px 0; font-size: 16px !important; transform: rotate(-1deg); }
+.small-note { font-size: 12px !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+dialog { width: min(420px, calc(100% - 36px)); padding: 25px; border: 1px solid #bdab88; background: #faf6ed; color: var(--ink); box-shadow: 0 20px 70px #45351b40; }
+dialog::backdrop { background: #65594366; }
+dialog .writing-footer { margin-top: 25px; }
+#cancel-delete { background: none; border: 0; font-size: 14px; }
+
+/* 8. タブレット・スマートフォン */
+@media (max-width: 1150px) {
+  .book { margin-inline: 24px; }
+  .page { padding-inline: 37px; }
+  h1 { font-size: 30px; }
+}
+@media (max-width: 850px) {
+  .book { grid-template-columns: minmax(0, 1fr); max-width: 720px; margin-inline: auto; }
+  .margin-notes { display: none; }
+  .page { padding-inline: 45px; }
+  .site-header { max-width: 720px; padding-inline: 10px; }
+}
+@media (max-width: 640px) {
+  .site-header { padding: 23px 19px 19px; gap: 8px; }
+  .logo { font-size: 24px; }
+  #connection-status { font-size: 10px; padding: 3px 9px; max-width: 145px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .book { margin: 0 12px 25px; }
+  .page { padding: 29px 23px 22px; }
+  .eyebrow { font-size: 8px; letter-spacing: 1.6px; margin-bottom: 21px; }
+  h1 { font-size: 24px; line-height: 1.9; letter-spacing: 0; }
+  .introduction { font-size: 12px; line-height: 2.3; }
+  .introduction br { display: none; }
+  .book-title { margin-top: 18px; }
+  .page-navigation { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .page-navigation>div { width: 100%; justify-content: flex-end; }
+  .episode { padding-left: 19px; padding-bottom: 28px; }
+  .episode-meta { gap: 9px; }
+  .text { font-size: 15px; letter-spacing: 0; }
+  .choice { padding: 12px 13px; }
+  .choice-text { font-size: 13px; }
+  .choices h2 { font-size: 12px; gap: 8px; }
+  .writing h2 { font-size: 15px; }
+  input { max-width: 58%; width: 180px; margin-left: 6px; }
+  textarea { font-size: 15px; }
+  textarea::placeholder { font-size: 13px; }
+  .writing-footer { gap: 12px; flex-wrap: wrap; }
+  .save-button { padding: 9px 14px; }
+  .page-footer { display: block; }
+  .page-footer span { display: block; text-align: right; }
+}

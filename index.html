@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eee6d7">
+  <meta name="description" content="見知らぬ誰かと、一つの物語を育てる。人生のように行き先が変わり続ける、小説の共同執筆アプリ。">
+  <title>an endless novel — 終わらない小説</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">an endless <em>novel.</em></a>
+    <span id="connection-status">物語をひらいています</span>
+  </header>
+
+  <div class="book">
+    <main class="page">
+      <header class="book-heading">
+        <p class="eyebrow">A NOVEL WRITTEN BY STRANGERS</p>
+        <h1>この物語の行き先は、<br>まだ、誰も知らない。</h1>
+        <p class="introduction">あなたが書いた続きを、見知らぬ誰かが書きついでいく。<br>思いがけない出会いのように、物語は変わっていく。</p>
+        <p class="book-title">まだ、名前のない物語</p>
+      </header>
+
+      <nav class="page-navigation" aria-label="物語のページ移動">
+        <span id="reading-position">はじまりのページ</span>
+        <div>
+          <button id="back-button" type="button">ひとつ前へ</button>
+          <button id="first-button" type="button">はじめから読む</button>
+        </div>
+      </nav>
+
+      <!-- JavaScriptのappend()で、ここにエピソードを追加します。 -->
+      <section id="episode-list" aria-label="今読んでいる物語"></section>
+
+      <section class="choices" aria-labelledby="choices-heading">
+        <h2 id="choices-heading">この一文から、どんな続きへ</h2>
+        <div id="choice-list"></div>
+      </section>
+
+      <section class="writing" aria-labelledby="writing-heading">
+        <p class="eyebrow">THE NEXT PAGE IS YOURS</p>
+        <h2 id="writing-heading">ここから先を、書きついでください。</h2>
+        <p id="writing-target">はじまりの一文の続き</p>
+        <form id="story-form">
+          <label for="author-name">ペンネーム</label>
+          <input id="author-name" type="text" maxlength="20" placeholder="名もなき作家" autocomplete="nickname" required>
+
+          <label class="visually-hidden" for="story-text">物語の続きを300文字以内で入力</label>
+          <textarea id="story-text" rows="4" maxlength="300" placeholder="あの人はきっと、こうするつもりだった。けれど……" required></textarea>
+
+          <div class="writing-footer">
+            <span><span id="character-count">0</span> / 300</span>
+            <button id="cancel-edit" type="button" hidden>編集をやめる</button>
+            <button id="save-button" class="save-button" type="submit" disabled>続きをつむぐ</button>
+          </div>
+        </form>
+        <p id="storage-note" class="storage-note">お試しモードの投稿は、このブラウザに保存されます。</p>
+        <p id="notice" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="page-footer">A little of you. A little of someone else.<span>an endless novel</span></footer>
+    </main>
+
+    <aside class="margin-notes" aria-label="この本について">
+      <p class="eyebrow">IN THE MARGINS</p>
+      <div class="book-cover" aria-hidden="true">
+        <span>まだ、名前の<br>ない物語</span>
+        <small>AN ENDLESS NOVEL</small>
+      </div>
+      <h2>あなたのつもりが、<br>誰かの「その先」に。</h2>
+      <p>思っていた未来とは、少し違う。<br>でも、その出会いがあったから、<br>この物語になった。</p>
+
+      <dl class="statistics">
+        <div><dt>一文</dt><dd id="episode-count">0</dd></div>
+        <div><dt>続きのかたち</dt><dd id="branch-count">1</dd></div>
+        <div><dt>書き手</dt><dd id="author-count">0</dd></div>
+      </dl>
+
+      <ol class="how-to">
+        <li><strong>誰かの一文を、受け取る。</strong>知らない誰かの、想像に出会う。</li>
+        <li><strong>あなたの一文を、重ねる。</strong>300文字で、物語を少し動かす。</li>
+        <li><strong>次の誰かに、ゆだねる。</strong>行き先は、まだ決めなくていい。</li>
+      </ol>
+      <p class="margin-quote">あの日、あの人に<br>出会っていなかったら。</p>
+      <p class="small-note">別の続きを思いついたら、過去の一文の「ここから分岐」を選んでください。同じ始まりから、違う物語が育ちます。</p>
+    </aside>
+  </div>
+
+  <!-- 表示するエピソードのひな形。本文はJSのtextContentで入れます。 -->
+  <template id="episode-template">
+    <article class="episode">
+      <div class="episode-meta">
+        <span class="author"></span>
+        <time class="date"></time>
+        <span class="own-label" hidden>あなたの一文</span>
+      </div>
+      <p class="text"></p>
+      <div class="episode-actions">
+        <button class="branch-button" type="button">ここから分岐</button>
+        <button class="edit-button" type="button" hidden>編集</button>
+        <button class="delete-button" type="button" hidden>削除</button>
+      </div>
+    </article>
+  </template>
+  <dialog id="delete-dialog">
+    <p>この一文を削除しますか？</p>
+    <p class="storage-note">削除すると元に戻せません。</p>
+    <div class="writing-footer">
+      <button id="cancel-delete" type="button">やめる</button>
+      <button id="confirm-delete" class="save-button" type="button">削除する</button>
+    </div>
+  </dialog>
+  <noscript>このアプリを使うにはJavaScriptを有効にしてください。</noscript>
+</body>
+</html>
