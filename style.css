@@ -126,7 +126,6 @@ textarea::placeholder { color: #ad9b7e; font-size: 14px; }
 .how-to { padding: 0; margin: 28px 0; list-style: none; }
 .how-to li { color: #a08a66; font-size: 12px; margin-bottom: 20px; line-height: 2.1; }
 .how-to strong { color: #806a48; font-weight: 400; display: block; font-size: 13px; margin-bottom: 4px; }
-.margin-quote { border-block: 1px solid #d5c5a8; padding: 22px 0; font-size: 16px !important; transform: rotate(-1deg); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 dialog { width: min(420px, calc(100% - 36px)); padding: 25px; border: 1px solid #bdab88; background: #faf6ed; color: var(--ink); box-shadow: 0 20px 70px #45351b40; }
 dialog::backdrop { background: #65594366; }
