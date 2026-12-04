@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /chat/{messageId} {
+      function signedIn() {
+        return request.auth != null;
+      }
+
+      function validMessage() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['name', 'text', 'time', 'uid', 'parentId', 'updatedAt', 'hasChildren'])
+          && data.keys().hasOnly(['name', 'text', 'time', 'uid', 'parentId', 'updatedAt', 'hasChildren'])
+          && data.name is string && data.name.size() > 0 && data.name.size() <= 20
+          && data.text is string && data.text.size() > 0 && data.text.size() <= 300
+          && data.uid is string
+          && data.parentId is string && data.parentId.matches('[^/]+')
+          && data.time is timestamp && data.updatedAt is timestamp
+          && data.hasChildren is bool;
+      }
+
+      function parentIsProtected() {
+        let parentId = request.resource.data.parentId;
+        return parentId == 'prologue'
+          || (parentId != messageId
+            && getAfter(/databases/$(database)/documents/chat/$(parentId)).data.hasChildren == true);
+      }
+
+      allow read: if signedIn();
+
+      allow create: if signedIn() && messageId != 'prologue'
+        && validMessage()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.time == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.hasChildren == false
+        && parentIsProtected();
+
+      // 本文の編集は本人だけ。名前、投稿日時、分岐元、投稿者は変更不可です。
+      allow update: if signedIn() && resource.data.uid == request.auth.uid
+        && validMessage()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time;
+
+      // 誰かが続きを書く前に、分岐元へ削除禁止の印を付けられます。
+      // 本文の書き換えや、この印をfalseに戻すことはできません。
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hasChildren'])
+        && request.resource.data.hasChildren == true;
+
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid
+        && resource.data.hasChildren == false;
+    }
+  }
+}
